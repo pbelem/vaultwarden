@@ -1,0 +1,36 @@
+services:
+  vaultwarden:
+    image: vaultwarden/server:1.35.4-alpine
+    container_name: vaultwarden
+    restart: always
+    environment:
+      - ADMIN_TOKEN='YOUR SECURE TOKEN HERE '
+      - WEBSOCKET_ENABLED=true
+      - SIGNUPS_ALLOWED=false
+      - TZ=YOUR/TIMEZONE
+    deploy:
+      resources:
+        limits:
+          cpus: "0.50"
+          memory: 512M
+    volumes:
+      - ./vw-data:/data
+
+  caddy:
+    image: caddy:latest
+    container_name: caddy-proxy
+    restart: always
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile
+      - ./certs:/data/certs
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - vaultwarden
+
+volumes:
+  caddy_data:
+  caddy_config:

@@ -1,0 +1,5 @@
+https://YOUR-TAILSCALE.HERE.ts.net {
+    reverse_proxy vaultwarden:80
+    
+    tls /data/certs/site.crt /data/certs/site.key
+}
