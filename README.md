@@ -36,13 +36,21 @@ In your Tailscale Admin Console, enable **HTTPS MagicDNS**.
 Generate the SSL certificates for your host so Caddy can use them:
 
 ```bash
-mkdir -p certs
-sudo tailscale cert https://YOUR-HOST.HERE.ts.net
+tailscale status --json | grep DNSName
+```
+copy your host name and use it in next command
+
+```bash
+mkdir certs
+cd certs
+sudo tailscale cert YOUR-HOST.taile1246f2.ts.net
 ```
 
 Move the generated `.crt` and `.key` files to the `certs/` folder in the project directory. Secure the permissions:
 ```bash
-sudo chown -R $USER:$USER certs/
+sudo chown -R user:users ~/Docker/vaultwarden/certs
+chmod 644 ~/Docker/vaultwarden/certs/*.crt
+chmod 600 ~/Docker/vaultwarden/certs/*.key
 ```
 
 ### 2. Deployment
